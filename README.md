@@ -4,7 +4,11 @@ Website of Aarth Realtor, a property agency in Ulwe, Navi Mumbai: https://aarth-
 
 Visitors can see starting prices to buy or rent, filter them, estimate a loan payment, and send an enquiry.
 
+![The first screen, with starting prices](./thumbnail.webp)
+
 ## Run it
+
+You need Node.js 24.
 
 ```bash
 npm install
