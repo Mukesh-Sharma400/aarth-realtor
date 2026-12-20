@@ -1,54 +1,66 @@
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
-
+import { Anek_Latin } from "next/font/google";
 import "./globals.css";
-import { Providers } from "./providers";
-// import { Analytics } from "@vercel/analytics/react";
+import { CallBar } from "@/components/CallBar";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { site } from "@/data/site";
+
+// Anek is drawn by Ek Type in Mumbai. latin-ext carries the rupee sign.
+const anek = Anek_Latin({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font" });
 
 export const metadata = {
-  title: "Aarth Realtor",
-  description:
-    "Founded in 2001, Aarth Realtor began with a simple vision—to make property buying and investing clear, reliable, and stress-free. From local home buyers to seasoned investors, we’ve grown by delivering genuine advice and dependable service across Navi Mumbai.",
-  keywords:
-    "Property Sales, Property Leasing, Investment Advisory, Property Valuation, Legal Assistance, Property Management, Project Marketing, Tenant Screening",
-  author: "Nitin Prajapati, Mukesh Sharma",
-  image: "./icon.png",
-  url: "aarthrealtor.com",
-  type: "website",
-  ogTitle: "Aarth Realtor",
-  ogDescription:
-    "Founded in 2001, Aarth Realtor began with a simple vision—to make property buying and investing clear, reliable, and stress-free. From local home buyers to seasoned investors, we’ve grown by delivering genuine advice and dependable service across Navi Mumbai.",
-  ogImage: "./icon.png",
-  twitterTitle: "Aarth Realtor",
-  twitterDescription: "",
-  twitterImage: "./icon.png",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name}: flats and offices in ${site.area}`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  authors: [
+    { name: "Mukesh Sharma", url: "https://mukesh-sharma.vercel.app/" },
+    { name: "Nitin Prajapati", url: "https://nitin-prajapati.vercel.app" },
+  ],
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function Layout({ children }) {
+export const viewport = { themeColor: "#ffffff", colorScheme: "light" };
+
+const business = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  name: site.name,
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  areaServed: site.area,
+  sameAs: [site.instagram, site.facebook],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: "Maharashtra",
+    postalCode: site.address.postcode,
+    addressCountry: "IN",
+  },
+};
+
+export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="icon" href="./icon.png" type="image/png" />
-        <link
-          rel="stylesheet"
-          type="text/css"
-          charSet="UTF-8"
-          href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.css"
-        />
-        <link
-          rel="stylesheet"
-          type="text/css"
-          href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick-theme.min.css"
-        />
-      </head>
+    <html lang="en-IN" className={anek.variable} data-scroll-behavior="smooth">
       <body>
-        <Providers>{children}</Providers>
-        {/* <Analytics /> */}
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <CallBar />
         <script
-          src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-          crossOrigin="anonymous"
-        ></script>
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }}
+        />
       </body>
     </html>
   );
